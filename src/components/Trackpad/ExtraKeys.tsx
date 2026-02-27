@@ -21,7 +21,7 @@ interface ExtraKeysProps {
 	onInputFocus: () => void
 }
 
-export const ExtraKeys: React.FC<ExtraKeysProps> = ({ sendKey }) => {
+export const ExtraKeys: React.FC<ExtraKeysProps> = ({ sendKey, onInputFocus }) => {
 	const [isPlaying, setIsPlaying] = useState(false)
 
 	const handlePlayPause = () => {
@@ -130,6 +130,7 @@ export const ExtraKeys: React.FC<ExtraKeysProps> = ({ sendKey }) => {
 					className={`btn btn-xs h-10 min-h-0 w-full rounded-md shadow-sm ${getBtnClass(k.type)} flex items-center justify-center p-0`}
 					onPointerDown={(e) => {
 						e.preventDefault()
+						onInputFocus()
 						if (k.action) k.action()
 						else if (k.key) sendKey(k.key)
 					}}
